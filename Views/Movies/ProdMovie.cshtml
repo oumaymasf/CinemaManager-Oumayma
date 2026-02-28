@@ -1,0 +1,21 @@
+﻿@model IEnumerable<ProdMovie>
+@using CinemaManager_Oumayma.Models.Cinema
+
+<table class="table">
+    <tr>
+        <th>Title</th>
+        <th>Genre</th>
+        <th>Producer</th>
+        <th>Nationality</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.mTitle</td>
+            <td>@item.mGenre</td>
+            <td>@item.pName</td>
+            <td>@item.pNat</td>
+        </tr>
+    }
+</table>

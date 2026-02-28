@@ -1,0 +1,38 @@
+﻿@model IEnumerable<Movie>
+@using CinemaManager_Oumayma.Models.Cinema
+
+<h2>Advanced Search</h2>
+
+@using (Html.BeginForm("SearchBy2", "Movies", FormMethod.Get))
+{
+    <p>
+        Genre:
+        <select name="genre">
+            <option value="All">All</option>
+            @foreach (var g in ViewBag.Genres)
+            {
+                <option value="@g">@g</option>
+            }
+        </select>
+
+        Title:
+        <input type="text" name="title" />
+
+        <input type="submit" value="Find" />
+    </p>
+}
+
+<table class="table">
+    <tr>
+        <th>Title</th>
+        <th>Genre</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Title</td>
+            <td>@item.Genre</td>
+        </tr>
+    }
+</table>
